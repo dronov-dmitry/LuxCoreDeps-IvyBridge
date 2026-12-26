@@ -25,10 +25,10 @@ on:
         type: string
         default: 'Release'
       cpu-variant:
-        description: 'CPU instruction set variant for Linux X64: v3 (default) or portable (x86-64-v2)'
+        description: 'CPU instruction set variant for Linux X64: portable (default, x86-64-v2) or v3'
         required: False
         type: string
-        default: 'v3'
+        default: 'portable'
 
 jobs:
   build-deps:

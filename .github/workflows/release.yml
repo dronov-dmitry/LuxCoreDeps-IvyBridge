@@ -29,7 +29,7 @@ on:
         options:
           - v3
           - portable
-        default: v3
+        default: portable
 
 permissions:
   contents: read
@@ -120,7 +120,7 @@ jobs:
           prerelease: ${{ inputs.prerelease }}
           token: ${{ secrets.GITHUB_TOKEN }}
           updateOnlyUnreleased: true
-          draft: true
+          draft: false
 
       - run: |
           echo "### Release""" >> $GITHUB_STEP_SUMMARY

@@ -54,23 +54,24 @@ flowchart LR
 
 Linux x86_64 dependencies are available in two variants:
 
-- `v3` (default): compiled with `-march=x86-64-v3` (AVX2, FMA, BMI1, BMI2;
-  Haswell, 2013 and newer). This is the default and gives the best performance.
-- `portable`: compiled with `-march=x86-64-v2` (SSE4.2/POPCNT, without
-  AVX/AVX2/BMI/FMA) and with OpenVDB `simd=SSE42`. Use it for older CPUs such
-  as Intel Ivy Bridge (e.g. Xeon E3-1280 V2), which would otherwise crash with
-  `Illegal instruction` (SIGILL).
+- `portable` (default in this IvyBridge fork): compiled with `-march=x86-64-v2`
+  (SSE4.2/POPCNT, without AVX/AVX2/BMI/FMA) and with OpenVDB `simd=SSE42`.
+  Use it for older CPUs such as Intel Ivy Bridge (e.g. Xeon E3-1280 V2), which
+  would otherwise crash with `Illegal instruction` (SIGILL).
+- `v3`: compiled with `-march=x86-64-v3` (AVX2, FMA, BMI1, BMI2; Haswell, 2013
+  and newer). This is the upstream default and gives the best performance.
 
 The variant is selected with the `LUX_CPU_VARIANT` environment variable
-(`v3` or `portable`; unset or empty means `v3`). Any other value is rejected.
-For the GitHub Actions workflows (`build.yml`, `release.yml`), use the
-`cpu-variant` input: the default `v3` keeps the existing jobs, while
-`portable` adds a Linux X86_64 portable build.
+(`v3` or `portable`; unset or empty means `v3` in a plain local `run-conan.sh`,
+while this fork's release workflows default to `portable`). Any other value is
+rejected. For the GitHub Actions workflows (`build.yml`, `release.yml`), use the
+`cpu-variant` input: this fork defaults to `portable`, which builds the Linux
+X64 portable set in addition to the original `v3` jobs.
 
 | Variant | Build artifact / release asset |
 |---|---|
-| `v3` (default) | `luxcore-deps-ubuntu-latest.zip` |
 | `portable` | `luxcore-deps-ubuntu-latest-portable.zip` |
+| `v3` | `luxcore-deps-ubuntu-latest.zip` |
 
 The portable variant requires rebuilding the dependencies themselves, not only
 LuxCore: `-march` affects all Conan-built libraries (TBB, Embree, OpenVDB,
